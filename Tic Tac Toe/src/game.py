@@ -29,3 +29,14 @@ class Game:
             if self.board[a] == self.board[b] == self.board[c] != "":
                 return self.board[a]
         return None
+
+    def check_draw(self):
+        return all(self.board)
+
+    def reset_game(self):
+        self.current_player = "X"
+        self.board = [
+            "", "", "",
+            "", "", "",
+            "", "", ""
+        ]

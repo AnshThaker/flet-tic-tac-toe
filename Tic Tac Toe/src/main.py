@@ -27,10 +27,35 @@ def main(page: ft.Page):
                 game.board[e.control.cell_number - 1] = "O"
             e.control.can_click = False
             e.control.update()
-            game.next_turn()
-            turn_row.controls[0].src = "cross_pale.png" if game.current_player == "X" else "circle.png"
-            turn_row.update()
-            print(game.check_winner())
+            winner = game.check_winner()
+            if winner:
+                # turn_row.controls[0].src = "cross_pale.png" if winner == "X" else "circle.png"
+                turn_row.controls[1].value = f"wins!"
+                turn_row.update()
+                for cell in cells:
+                    cell.can_click = False
+                    cell.update()
+            elif game.check_draw():
+                turn_row.controls[0].src = "draw.png"
+                turn_row.controls[0].width = 48
+                turn_row.controls[1].value = "Draw!"
+                turn_row.update()
+            else:
+                game.next_turn()
+                turn_row.controls[0].src = "cross_pale.png" if game.current_player == "X" else "circle.png"
+                turn_row.update()
+
+    def restart_game(e):
+        game.reset_game()
+        turn_row.controls[0].src = "cross_pale.png"
+        turn_row.controls[0].width = 24
+        turn_row.controls[1].value = "Turn"
+        turn_row.update()
+        for cell in cells:
+            cell.content = None
+            cell.can_click = True
+            cell.update()
+
 
     # starts from 1 (top left) to 9 (bottom right)
     # 2 is top middle
@@ -69,6 +94,7 @@ def main(page: ft.Page):
         ],
         spacing=0
     )
+    
     game_container = ft.Container(
         content=game_container_col,
         bgcolor="#33b5a4",
@@ -89,6 +115,7 @@ def main(page: ft.Page):
                 width=400,
                 height=400
             ),
+            ft.Button(content="Restart", icon=ft.Icons.REFRESH, on_click=restart_game)
         ],
         expand=True,
         horizontal_alignment=ft.CrossAxisAlignment.CENTER,

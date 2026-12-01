@@ -2,9 +2,8 @@ import flet as ft
 from elements import Cell, Row
 from game import Game
 
-game = Game()
-
 def main(page: ft.Page):
+    game = Game()
     page.title = "Tic Tac Toe"
     page.theme_mode = ft.ThemeMode.DARK
     page.horizontal_alignment = ft.CrossAxisAlignment.CENTER
@@ -22,13 +21,16 @@ def main(page: ft.Page):
         if e.control.can_click:
             if game.current_player == "X":
                 e.control.content = ft.Image(src="cross_grey.png", fit=ft.BoxFit.CONTAIN)
+                game.board[e.control.cell_number - 1] = "X"
             else:
                 e.control.content = ft.Image(src="circle.png", fit=ft.BoxFit.CONTAIN)
+                game.board[e.control.cell_number - 1] = "O"
             e.control.can_click = False
             e.control.update()
             game.next_turn()
             turn_row.controls[0].src = "cross_pale.png" if game.current_player == "X" else "circle.png"
             turn_row.update()
+            print(game.check_winner())
 
     # starts from 1 (top left) to 9 (bottom right)
     # 2 is top middle
